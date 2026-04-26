@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SYECHO — Pitch Deck v2</title>
+
+<!-- ===========================================
+     FONTS — Syne (display) + Space Mono (UI/numbers) + Space Grotesk (body)
+     Why this trio: Syne carries the underground/queer editorial flair,
+     Space Mono gives it the terminal/club-projector feel, Space Grotesk
+     keeps body copy readable at every viewport size.
+     =========================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" />
+
+<style>
+/* ===========================================
+   THEME — Change these variables to retheme the entire deck
+   =========================================== */
+:root {
+    /* Palette — Style A base + Style B accents */
+    --bg-deep: #050614;          /* Almost-black background */
+    --bg-panel: #0a0f24;         /* Slightly lifted panels */
+    --bg-card: #10172e;          /* Card surfaces */
+    --ink-line: rgba(245, 240, 255, 0.08);
+
+    --cyan: #00ffd1;             /* Style A — primary accent (cool) */
+    --magenta: #ff2bd6;          /* Style A — secondary accent (warm) */
+    --neon-yellow: #e8ff00;      /* Style B — high-energy callouts */
+    --pink: #ff5ea8;             /* Style B — soft warm */
+    --gold: #ffd166;             /* Tertiary highlight */
+
+    --paper: #f0e8ff;            /* Body text */
+    --paper-dim: rgba(240, 232, 255, 0.65);
+    --paper-faint: rgba(240, 232, 255, 0.35);
+
+    /* Typography — ALL clamp() for viewport fitting */
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+    --font-body: 'Space Grotesk', sans-serif;
+
+    --title-size: clamp(2rem, 6vw, 5rem);
+    --hero-size: clamp(3.5rem, 12vw, 11rem);
+    --h2-size: clamp(1.5rem, 3.5vw, 3rem);
+    --h3-size: clamp(1.1rem, 2.2vw, 1.6rem);
+    --body-size: clamp(0.85rem, 1.3vw, 1.1rem);
+    --small-size: clamp(0.7rem, 1vw, 0.9rem);
+    --micro-size: clamp(0.6rem, 0.85vw, 0.75rem);
+
+    /* Spacing — clamp scales with viewport */
+    --slide-padding: clamp(1.5rem, 4vw, 4rem);
+    --content-gap: clamp(0.75rem, 2vw, 2rem);
+    --element-gap: clamp(0.4rem, 1vw, 1rem);
+
+    /* Animation */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --duration-fast: 0.3s;
+    --duration-normal: 0.6s;
+    --duration-slow: 1.2s;
+}
+
+/* ===========================================
+   VIEWPORT FITTING — Mandatory base styles
+   Locks every slide to exactly 100vh. No scrolling within slides.
+   =========================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg-deep);
+    color: var(--paper);
+    font-family: var(--font-body);
+    font-size: var(--body-size);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 100%;
+    overflow: hidden;
+    padding: var(--slide-padding);
+    position: relative;
+    z-index: 5;
+}
+
+img, .image-container {
+    max-width: 100%;
+    max-height: min(50vh, 400px);
+    object-fit: contain;
+}
+
+.grid {
+    display: grid;
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+/* Responsive breakpoints */
+@media (max-height: 700px) {
+    :root {
+        --slide-padding: clamp(1rem, 3vw, 2rem);
+        --content-gap: clamp(0.5rem, 1.5vw, 1rem);
+        --hero-size: clamp(3rem, 10vw, 8rem);
+        --title-size: clamp(1.5rem, 5vw, 3.5rem);
+        --h2-size: clamp(1.25rem, 3vw, 2.25rem);
+    }
+}
+
+@media (max-height: 600px) {
+    :root {
+        --slide-padding: clamp(0.75rem, 2.5vw, 1.5rem);
+        --hero-size: clamp(2.5rem, 8vw, 6rem);
+        --body-size: clamp(0.75rem, 1.1vw, 0.95rem);
+    }
+    .nav-dots, .keyboard-hint, .decorative { display: none; }
+}
+
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.5rem, 2vw, 1rem);
+        --hero-size: clamp(2rem, 6vw, 4rem);
+    }
+}
+
+@media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.2s !important;
+    }
+    html { scroll-behavior: auto; }
+    .floor, .scanlines, .orb { animation: none !important; }
+}
+
+/* ===========================================
+   ATMOSPHERIC LAYERS — applied per slide as needed
+   The "club at night" texture: scrolling perspective grid +
+   blurred color orbs + scan lines + terminal corner marks
+   =========================================== */
+.floor {
+    position: absolute; inset: 0;
+    background:
+        linear-gradient(rgba(0, 255, 209, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 43, 214, 0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    transform: perspective(800px) rotateX(60deg) scale(1.5);
+    transform-origin: center bottom;
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, transparent 70%);
+    animation: floorScroll 12s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floorScroll {
+    from { background-position: 0 0; }
+    to { background-position: 0 60px; }
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+    animation: orbFloat 14s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -40px) scale(1.1); }
+}
+
+.scanlines {
+    position: absolute; inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 3px,
+        rgba(255, 255, 255, 0.012) 3px,
+        rgba(255, 255, 255, 0.012) 4px
+    );
+    z-index: 3;
+}
+
+/* Halftone dot pattern (Style B accent) */
+.halftone {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, var(--paper) 1px, transparent 1.5px);
+    background-size: 14px 14px;
+    opacity: 0.06;
+    mask-image: linear-gradient(135deg, black, transparent 70%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Terminal-style corner marks (Style A signature) */
+.corner-mark {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: var(--micro-size);
+    letter-spacing: 0.3em;
+    color: var(--paper-dim);
+    text-transform: uppercase;
+    z-index: 20;
+    user-select: none;
+}
+.corner-mark.tl { top: 1.25rem; left: 1.5rem; }
+.corner-mark.tr { top: 1.25rem; right: 1.5rem; color: var(--cyan); }
+.corner-mark.bl { bottom: 1.25rem; left: 1.5rem; color: var(--magenta); }
+.corner-mark.br { bottom: 1.25rem; right: 1.5rem; }
+.corner-mark.tl::before { content: '┌ '; color: var(--cyan); }
+.corner-mark.tr::after { content: ' ┐'; }
+.corner-mark.bl::before { content: '└ '; }
+.corner-mark.br::after { content: ' ┘'; color: var(--magenta); }
+
+/* ===========================================
+   SHARED COMPONENTS
+   =========================================== */
+
+/* Eyebrow — section label that sits above titles */
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--micro-size);
+    letter-spacing: 0.4em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: clamp(0.75rem, 1.5vw, 1.5rem);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+.eyebrow::before {
+    content: '';
+    width: clamp(20px, 3vw, 40px);
+    height: 1px;
+    background: currentColor;
+}
+
+/* Kicker badge — Style B's rotated bold callout */
+.kicker {
+    display: inline-block;
+    background: var(--neon-yellow);
+    color: var(--bg-deep);
+    padding: 0.35rem 0.85rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: var(--micro-size);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    width: fit-content;
+    transform: rotate(-1.5deg);
+}
+
+/* Section number (01 / 02 etc.) */
+.section-num {
+    font-family: var(--font-mono);
+    font-size: var(--small-size);
+    color: var(--paper-faint);
+    letter-spacing: 0.2em;
+}
+.section-num strong {
+    color: var(--neon-yellow);
+    font-weight: 700;
+}
+
+/* Slide titles */
+h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+}
+
+h1 { font-size: var(--hero-size); font-weight: 800; }
+h2 { font-size: var(--h2-size); }
+h3 { font-size: var(--h3-size); }
+
+/* Cards */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--ink-line);
+    padding: clamp(1rem, 2vw, 1.5rem);
+    position: relative;
+    transition: border-color var(--duration-fast) var(--ease-out-expo),
+                transform var(--duration-fast) var(--ease-out-expo);
+}
+.card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-2px);
+}
+
+/* Phase tags — Before / During / After */
+.phase-tag {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    font-family: var(--font-mono);
+    font-size: var(--micro-size);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid currentColor;
+    width: fit-content;
+}
+.phase-tag.before { color: var(--cyan); }
+.phase-tag.during { color: var(--magenta); }
+.phase-tag.after { color: var(--neon-yellow); }
+
+/* ===========================================
+   ENTRANCE ANIMATIONS — triggered by .visible class via JS
+   =========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity var(--duration-normal) var(--ease-out-expo),
+                transform var(--duration-normal) var(--ease-out-expo);
+}
+.slide.visible .reveal { opacity: 1; transform: translateY(0); }
+
+.reveal-blur {
+    opacity: 0;
+    filter: blur(20px);
+    transform: translateY(40px);
+    transition: opacity var(--duration-slow) var(--ease-out-expo),
+                filter var(--duration-slow) var(--ease-out-expo),
+                transform var(--duration-slow) var(--ease-out-expo);
+}
+.slide.visible .reveal-blur { opacity: 1; filter: blur(0); transform: translateY(0); }
+
+.reveal-pop {
+    opacity: 0;
+    transform: rotate(-1.5deg) scale(0.8);
+    transition: opacity 0.5s var(--ease-spring),
+                transform 0.5s var(--ease-spring);
+}
+.slide.visible .reveal-pop { opacity: 1; transform: rotate(-1.5deg) scale(1); }
+
+/* Stagger children */
+.slide.visible .reveal:nth-child(1), .slide.visible .stagger > *:nth-child(1) { transition-delay: 0.05s; }
+.slide.visible .reveal:nth-child(2), .slide.visible .stagger > *:nth-child(2) { transition-delay: 0.15s; }
+.slide.visible .reveal:nth-child(3), .slide.visible .stagger > *:nth-child(3) { transition-delay: 0.25s; }
+.slide.visible .reveal:nth-child(4), .slide.visible .stagger > *:nth-child(4) { transition-delay: 0.35s; }
+.slide.visible .reveal:nth-child(5), .slide.visible .stagger > *:nth-child(5) { transition-delay: 0.45s; }
+.slide.visible .reveal:nth-child(6), .slide.visible .stagger > *:nth-child(6) { transition-delay: 0.55s; }
+.stagger > * { opacity: 0; transform: translateY(24px); transition: opacity var(--duration-normal) var(--ease-out-expo), transform var(--duration-normal) var(--ease-out-expo); }
+.slide.visible .stagger > * { opacity: 1; transform: translateY(0); }
+
+/* ===========================================
+   GLOBAL CHROME — progress bar, nav dots, hint
+   =========================================== */
+.progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--neon-yellow));
+    z-index: 1000;
+    transition: width 0.2s linear;
+    box-shadow: 0 0 12px var(--cyan);
+}
+
+.nav-dots {
+    position: fixed;
+    right: clamp(1rem, 2vw, 2rem);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 100;
+}
+.nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--paper-faint);
+    border: none;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out-expo);
+    padding: 0;
+}
+.nav-dot:hover { background: var(--cyan); transform: scale(1.4); }
+.nav-dot.active { background: var(--cyan); transform: scale(1.6); box-shadow: 0 0 12px var(--cyan); }
+
+.keyboard-hint {
+    position: fixed;
+    bottom: 1rem; right: 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--micro-size);
+    color: var(--paper-faint);
+    letter-spacing: 0.15em;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    animation: hintFade 4s ease 1s forwards;
+}
+@keyframes hintFade {
+    0%, 80% { opacity: 0.5; }
+    100% { opacity: 0; }
+}
+
+/* ===========================================
+   SLIDE 01 — COVER
+   =========================================== */
+.slide-cover {
+    background: var(--bg-deep);
+    align-items: center;
+    justify-content: center;
+}
+.slide-cover .slide-content {
+    align-items: center;
+    text-align: center;
+}
+.cover-kicker { margin-bottom: clamp(1.25rem, 3vw, 2rem); }
+.cover-title {
+    font-size: var(--hero-size);
+    background: linear-gradient(135deg, var(--paper) 0%, var(--paper) 35%, var(--cyan) 65%, var(--magenta) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 80px rgba(0, 255, 209, 0.3);
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+    letter-spacing: -0.04em;
+}
+.cover-tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 2.8vw, 2rem);
+    color: var(--paper);
+    letter-spacing: 0.02em;
+}
+.cover-tagline em {
+    font-style: normal;
+    color: var(--magenta);
+    text-shadow: 0 0 20px rgba(255, 43, 214, 0.6);
+}
+
+/* ===========================================
+   SLIDE 02 — OVERVIEW
+   =========================================== */
+.overview-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(0.75rem, 1.8vw, 1.5rem);
+    max-width: min(1100px, 90vw);
+    margin: 0 auto;
+}
+.overview-item {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(0.75rem, 1.5vw, 1.5rem);
+    padding: clamp(0.75rem, 1.5vw, 1.25rem) clamp(0.75rem, 1.5vw, 1.5rem);
+    border-bottom: 1px solid var(--ink-line);
+    transition: all var(--duration-fast) var(--ease-out-expo);
+}
+.overview-item:hover {
+    border-bottom-color: var(--cyan);
+    padding-left: clamp(1rem, 2vw, 2rem);
+}
+.overview-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    color: var(--neon-yellow);
+    min-width: 2.5em;
+}
+.overview-text {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: var(--paper);
+}
+
+/* ===========================================
+   SLIDE 03 — PROBLEM STATEMENT
+   =========================================== */
+.problem-statement {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.2rem, 2.4vw, 1.9rem);
+    line-height: 1.35;
+    max-width: min(950px, 85vw);
+    margin: 0 auto clamp(1.5rem, 4vw, 3rem);
+    text-align: left;
+    color: var(--paper);
+}
+.problem-statement strong { color: var(--cyan); font-weight: 700; }
+.problem-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    max-width: min(1000px, 90vw);
+    margin: 0 auto;
+}
+.pillar {
+    border-top: 2px solid currentColor;
+    padding-top: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+.pillar.before { color: var(--cyan); }
+.pillar.during { color: var(--magenta); }
+.pillar.after { color: var(--neon-yellow); }
+.pillar-label {
+    font-family: var(--font-mono);
+    font-size: var(--micro-size);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: clamp(0.4rem, 1vw, 0.75rem);
+}
+.pillar-text {
+    color: var(--paper);
+    font-family: var(--font-body);
+    font-size: clamp(0.85rem, 1.3vw, 1rem);
+    line-height: 1.4;
+}
+
+/* ===========================================
+   SLIDE 04 — SCENARIOS
+   =========================================== */
+.scenarios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    max-width: min(1300px, 95vw);
+    margin: 0 auto;
+}
+.scenario-card {
+    background: var(--bg-card);
+    border: 1px solid var(--ink-line);
+    padding: clamp(1rem, 1.8vw, 1.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 1vw, 0.85rem);
+    position: relative;
+    overflow: hidden;
+}
+.scenario-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: currentColor;
+}
+.scenario-card.before { color: var(--cyan); }
+.scenario-card.during { color: var(--magenta); }
+.scenario-card.after { color: var(--neon-yellow); }
+
+.scenario-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+.scenario-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+.scenario-phase {
+    font-family: var(--font-mono);
+    font-size: var(--micro-size);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid currentColor;
+}
+.scenario-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    color: var(--paper);
+    line-height: 1.15;
+}
+.scenario-name {
+    color: currentColor;
+    font-style: italic;
+    font-weight: 600;
+}
+.scenario-body {
+    font-size: clamp(0.78rem, 1.1vw, 0.9rem);
+    color: var(--paper-dim);
+    line-height: 1.5;
+}
+
+/* ===========================================
+   SLIDE 05 — MARKET RESEARCH: SIZE OF THE STAGE
+   =========================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(0.75rem, 1.8vw, 1.5rem);
+    max-width: min(1200px, 92vw);
+    margin: 0 auto;
+}
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--ink-line);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    position: relative;
+    overflow: hidden;
+}
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, var(--cyan) 1px, transparent 1.5px);
+    background-size: 8px 8px;
+    opacity: 0.15;
+    mask-image: linear-gradient(225deg, black, transparent 70%);
+}
+.stat-value {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 3.5rem);
+    line-height: 1;
+    color: var(--cyan);
+    letter-spacing: -0.03em;
+    margin-bottom: clamp(0.25rem, 0.6vw, 0.5rem);
+}
+.stat-card:nth-child(2n) .stat-value { color: var(--magenta); }
+.stat-card:nth-child(3n) .stat-value { color: var(--neon-yellow); }
+.stat-card:nth-child(4n) .stat-value { color: var(--pink); }
+.stat-label {
+    font-family: var(--font-mono);
+    font-size: var(--micro-size);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--paper-dim);
+    margin-bottom: clamp(0.4rem, 1vw, 0.75rem);
+}
+.stat-body {
+    font-size: clamp(0.78rem, 1.1vw, 0.95rem);
+    color: var(--paper-dim);
+    line-height: 1.45;
+}
+.stats-closer {
+    text-align: center;
+    margin-top: clamp(1rem, 2vw, 1.75rem);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+    color: var(--paper);
+}
+
+/* ===========================================
+   SLIDE 06 — WHO'S IN THE ROOM
+   =========================================== */
+.audience-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.5rem, 1.2vw, 1rem);
+    margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+.audience-card {
+    background: var(--bg-card);
+    border-left: 3px solid var(--cyan);
+    padding: clamp(0.75rem, 1.5vw, 1.1rem);
+    font-size: clamp(0.75rem, 1.05vw, 0.88rem);
+    color: var(--paper-dim);
+    line-height: 1.45;
+}
+.audience-card:nth-child(2) { border-left-color: var(--magenta); }
+.audience-card:nth-child(3) { border-left-color: var(--neon-yellow); }
+.audience-card strong {
+    color: var(--paper);
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: clamp(0.85rem, 1.2vw, 1rem);
+}
+
+.gap-section {
+    background: linear-gradient(135deg, rgba(0, 255, 209, 0.04) 0%, rgba(255, 43, 214, 0.04) 100%);
+    border: 1px solid var(--ink-line);
+    padding: clamp(0.85rem, 1.8vw, 1.25rem);
+}
+.gap-title {
+    font-family: var(--font-mono);
+    font-size: var(--micro-size);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--neon-yellow);
+    margin-bottom: clamp(0.5rem, 1vw, 0.85rem);
+}
+.gap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.5rem, 1.2vw, 1rem);
+}
+.gap-stat {
+    text-align: left;
+    border-left: 2px solid currentColor;
+    padding-left: clamp(0.5rem, 1vw, 0.85rem);
+}
+.gap-stat.before { color: var(--cyan); }
+.gap-stat.during { color: var(--magenta); }
+.gap-stat.after { color: var(--neon-yellow); }
+.gap-phase {
+    font-family: var(--font-mono);
+    font-size: var(--micro-size);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+}
+.gap-num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.4rem, 3vw, 2.5rem);
+    line-height: 1;
+    color: currentColor;
+    margin-bottom: 0.3rem;
+}
+.gap-text {
+    font-size: clamp(0.7rem, 0.95vw, 0.82rem);
+    color: var(--paper-dim);
+    line-height: 1.4;
+}
+.gap-closer {
+    margin-top: clamp(0.75rem, 1.5vw, 1.25rem);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(0.85rem, 1.2vw, 1rem);
+    color: var(--paper);
+    border-top: 1px solid var(--ink-line);
+    padding-top: clamp(0.6rem, 1.2vw, 1rem);
+}
+
+/* ===========================================
+   SLIDE 07 — WHERE SYECHO SITS (TABLE)
+   =========================================== */
+.compare-table {
+    width: 100%;
+    max-width: min(1200px, 95vw);
+    margin: 0 auto;
+    border-collapse: collapse;
+    font-size: clamp(0.75rem, 1.1vw, 0.95rem);
+}
+.compare-table th, .compare-table td {
+    text-align: left;
+    padding: clamp(0.5rem, 1.1vw, 0.85rem) clamp(0.5rem, 1.2vw, 1rem);
+    border-bottom: 1px solid var(--ink-line);
+    vertical-align: top;
+}
+.compare-table th {
+    font-family: var(--font-mono);
+    font-size: var(--micro-size);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    border-bottom: 2px solid var(--cyan);
+    background: rgba(0, 255, 209, 0.04);
+}
+.compare-table td.tool-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--paper);
+}
+.compare-table td.does { color: var(--paper-dim); }
+.compare-table td.doesnt { color: var(--magenta); font-style: italic; }
+.compare-table tr:hover td { background: rgba(0, 255, 209, 0.03); }
+
+.wedge {
+    margin-top: clamp(0.75rem, 1.8vw, 1.5rem);
+    background: var(--bg-card);
+    border: 1px solid var(--neon-yellow);
+    border-left-width: 4px;
+    padding: clamp(0.75rem, 1.5vw, 1.25rem);
+    max-width: min(1200px, 95vw);
+    margin-left: auto;
+    margin-right: auto;
+}
+.wedge-label {
+    font-family: var(--font-mono);
+    font-size: var(--micro-size);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--neon-yellow);
+    margin-bottom: 0.4rem;
+}
+.wedge-text {
+    font-size: clamp(0.78rem, 1.1vw, 0.95rem);
+    color: var(--paper);
+    line-height: 1.5;
+}
+.wedge-text em { color: var(--cyan); font-style: normal; font-weight: 700; }
+
+/* ===========================================
+   SLIDE 08 — SOLUTIONS (split panel, Style B influence)
+   =========================================== */
+.slide-solutions {
+    padding: 0;
+}
+.slide-solutions .slide-content {
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    height: 100%;
+    max-height: 100%;
+}
+.solutions-left {
+    padding: var(--slide-padding);
+    background: var(--bg-deep);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+.solutions-left::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle, var(--cyan) 1px, transparent 1.5px);
+    background-size: 18px 18px;
+    opacity: 0.06;
+    mask-image: linear-gradient(135deg, black, transparent 80%);
+}
+.solutions-title {
+    font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+    line-height: 0.95;
+    margin-bottom: clamp(1rem, 2vw, 1.75rem);
+    position: relative;
+    z-index: 2;
+}
+.solutions-title .accent { color: var(--cyan); }
+.solutions-title .accent-2 { color: var(--magenta); }
+.solutions-body {
+    font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+    color: var(--paper-dim);
+    line-height: 1.55;
+    max-width: 90%;
+    position: relative;
+    z-index: 2;
+}
+.solutions-right {
+    background: var(--bg-panel);
+    padding: var(--slide-padding);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    border-left: 1px solid var(--ink-line);
+}
+.solutions-poster {
+    border: 2px solid var(--neon-yellow);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    background:
+        repeating-linear-gradient(45deg,
+            transparent 0,
+            transparent 12px,
+            rgba(232, 255, 0, 0.03) 12px,
+            rgba(232, 255, 0, 0.03) 13px);
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.solutions-poster::before {
+    content: '◉ MANIFESTO // 001';
+    position: absolute;
+    top: -0.8em;
+    left: 1rem;
+    background: var(--bg-panel);
+    padding: 0 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--micro-size);
+    color: var(--neon-yellow);
+    letter-spacing: 0.2em;
+}
+.poster-headline {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.4rem, 2.8vw, 2.25rem);
+    line-height: 1;
+    color: var(--paper);
+    margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+.poster-headline .stroke {
+    -webkit-text-stroke: 1.5px var(--neon-yellow);
+    color: transparent;
+}
+.poster-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 1vw, 0.85rem);
+}
+.poster-list li {
+    font-family: var(--font-mono);
+    font-size: clamp(0.78rem, 1.1vw, 0.92rem);
+    color: var(--paper);
+    padding-left: 1.2em;
+    position: relative;
+}
+.poster-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--neon-yellow);
+}
+.poster-tags {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-top: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+.tag {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--paper);
+    font-family: var(--font-mono);
+    font-size: var(--micro-size);
+    letter-spacing: 0.15em;
+    color: var(--paper);
+}
+.tag.fill { background: var(--magenta); color: var(--bg-deep); border-color: var(--magenta); }
+
+/* ===========================================
+   SLIDES 09-11 — FEATURES (Before / During / After)
+   =========================================== */
+.feature-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: clamp(1rem, 2vw, 1.75rem);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.feature-title-block { display: flex; flex-direction: column; gap: 0.5rem; }
+.features-grid {
+    display: grid;
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    max-width: min(1300px, 95vw);
+    margin: 0 auto;
+    width: 100%;
+}
+.features-grid.two { grid-template-columns: repeat(2, 1fr); }
+.features-grid.three { grid-template-columns: repeat(3, 1fr); }
+.features-grid.one { grid-template-columns: 1fr; max-width: min(900px, 90vw); }
+.feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--ink-line);
+    padding: clamp(1rem, 1.8vw, 1.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.5rem, 1vw, 0.85rem);
+    position: relative;
+    transition: all var(--duration-fast) var(--ease-out-expo);
+}
+.feature-card:hover {
+    border-color: currentColor;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 255, 209, 0.1);
+}
+.feature-card.before { color: var(--cyan); }
+.feature-card.during { color: var(--magenta); }
+.feature-card.after { color: var(--neon-yellow); }
+.feature-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    color: currentColor;
+    letter-spacing: 0.1em;
+}
+.feature-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+    color: var(--paper);
+    line-height: 1.15;
+}
+.feature-row {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.25rem, 0.5vw, 0.4rem);
+    font-size: clamp(0.78rem, 1.05vw, 0.9rem);
+    line-height: 1.45;
+}
+.feature-label {
+    font-family: var(--font-mono);
+    font-size: var(--micro-size);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: currentColor;
+}
+.feature-text { color: var(--paper-dim); }
+
+/* Feature single (Slide 11) — bigger card */
+.feature-card.solo {
+    flex-direction: row;
+    gap: clamp(1rem, 2vw, 2rem);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: center;
+}
+.feature-card.solo .feature-num {
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1;
+    flex-shrink: 0;
+}
+.feature-card.solo .feature-name { font-size: clamp(1.5rem, 2.8vw, 2.25rem); }
+.feature-card.solo .feature-content { display: flex; flex-direction: column; gap: 0.85rem; }
+
+/* ===========================================
+   SLIDE 12 — NEXT STEPS (roadmap)
+   =========================================== */
+.roadmap {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    max-width: min(1100px, 92vw);
+    margin: 0 auto;
+}
+.roadmap-item {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: clamp(0.75rem, 1.8vw, 1.5rem);
+    padding: clamp(0.85rem, 1.5vw, 1.25rem);
+    background: var(--bg-card);
+    border: 1px solid var(--ink-line);
+    align-items: center;
+    transition: all var(--duration-fast) var(--ease-out-expo);
+}
+.roadmap-item:hover { border-color: var(--cyan); transform: translateX(8px); }
+.roadmap-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    color: var(--neon-yellow);
+}
+.roadmap-content { display: flex; flex-direction: column; gap: 0.35rem; }
+.roadmap-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    color: var(--paper);
+}
+.roadmap-text {
+    font-size: clamp(0.78rem, 1.05vw, 0.9rem);
+    color: var(--paper-dim);
+    line-height: 1.45;
+}
+.roadmap-closer {
+    text-align: center;
+    margin-top: clamp(1rem, 2vw, 1.5rem);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+    color: var(--cyan);
+    max-width: min(800px, 90vw);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ===========================================
+   SLIDE 13 — VISION (manifesto poster)
+   =========================================== */
+.slide-vision {
+    align-items: center;
+    justify-content: center;
+}
+.slide-vision .slide-content {
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+}
+.vision-quote {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4.5vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    max-width: min(1100px, 92vw);
+    margin: 0 auto;
+}
+.vision-quote .accent { color: var(--neon-yellow); }
+.vision-quote .accent-2 {
+    color: var(--cyan);
+    -webkit-text-stroke: 0;
+}
+.vision-dash {
+    display: block;
+    width: clamp(40px, 6vw, 80px);
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    margin: clamp(1rem, 2vw, 1.5rem) auto;
+}
+.vision-sig {
+    font-family: var(--font-mono);
+    font-size: var(--micro-size);
+    letter-spacing: 0.4em;
+    color: var(--paper-dim);
+    text-transform: uppercase;
+}
+
+/* ===========================================
+   SLIDE 14 — THANK YOU
+   =========================================== */
+.slide-thanks {
+    align-items: center;
+    justify-content: center;
+}
+.slide-thanks .slide-content {
+    align-items: center;
+    text-align: center;
+}
+.thanks-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--small-size);
+    letter-spacing: 0.4em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: clamp(1rem, 2vw, 2rem);
+}
+.thanks-title {
+    font-size: var(--hero-size);
+    background: linear-gradient(135deg, var(--paper) 0%, var(--cyan) 50%, var(--magenta) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 60px rgba(255, 43, 214, 0.4);
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+.thanks-tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.4rem, 3vw, 2.25rem);
+    color: var(--paper);
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+.thanks-tagline em { font-style: normal; color: var(--magenta); }
+.thanks-contact {
+    font-family: var(--font-mono);
+    font-size: var(--small-size);
+    color: var(--paper-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+.thanks-contact strong {
+    color: var(--neon-yellow);
+    font-weight: 700;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Progress bar across the top -->
+<div class="progress-bar"></div>
+
+<!-- Side navigation dots — generated by JS -->
+<nav class="nav-dots" aria-label="Slide navigation"></nav>
+
+<!-- Keyboard hint — fades out after a few seconds -->
+<div class="keyboard-hint">↓ SCROLL · ← → KEYS</div>
+
+
+<!-- ===========================================
+     SLIDE 01 — COVER
+     =========================================== -->
+<section class="slide slide-cover">
+    <div class="floor decorative"></div>
+    <div class="orb decorative" style="width: 400px; height: 400px; background: var(--magenta); top: -100px; left: -100px;"></div>
+    <div class="orb decorative" style="width: 350px; height: 350px; background: var(--cyan); bottom: -80px; right: -50px; animation-delay: -4s;"></div>
+    <div class="orb decorative" style="width: 220px; height: 220px; background: var(--neon-yellow); top: 50%; left: 60%; opacity: 0.25; animation-delay: -8s;"></div>
+    <div class="scanlines"></div>
+
+    <div class="corner-mark tl">SYECHO_v2.0</div>
+    <div class="corner-mark tr">PITCH // 2026</div>
+    <div class="corner-mark bl">UNDERGROUND</div>
+    <div class="corner-mark br">001 / 014</div>
+
+    <div class="slide-content">
+        <span class="kicker reveal-pop cover-kicker">★ Pitch Deck v2 ★</span>
+        <h1 class="cover-title reveal-blur">SYECHO</h1>
+        <p class="cover-tagline reveal">Echo the <em>unseen</em></p>
+    </div>
+</section>
+
+
+<!-- ===========================================
+     SLIDE 02 — OVERVIEW
+     =========================================== -->
+<section class="slide">
+    <div class="halftone"></div>
+    <div class="orb decorative" style="width: 300px; height: 300px; background: var(--magenta); top: -50px; right: -50px; opacity: 0.3;"></div>
+    <div class="scanlines"></div>
+
+    <div class="corner-mark tl">OVERVIEW</div>
+    <div class="corner-mark br">002 / 014</div>
+
+    <div class="slide-content">
+        <div class="reveal" style="margin-bottom: clamp(1.5rem, 3vw, 2.5rem);">
+            <p class="eyebrow">The Argument</p>
+            <h2>What's inside.</h2>
+        </div>
+
+        <ul class="overview-list stagger">
+            <li class="overview-item">
+                <span class="overview-num">01</span>
+                <span class="overview-text">Problem Statement</span>
+            </li>
+            <li class="overview-item">
+                <span class="overview-num">02</span>
+                <span class="overview-text">Scenarios &amp; Impact</span>
+            </li>
+            <li class="overview-item">
+                <span class="overview-num">03</span>
+                <span class="overview-text">Market Research</span>
+            </li>
+            <li class="overview-item">
+                <span class="overview-num">04</span>
+                <span class="overview-text">Solutions</span>
+            </li>
+            <li class="overview-item">
+                <span class="overview-num">05</span>
+                <span class="overview-text">Features &amp; Benefits</span>
+            </li>
+            <li class="overview-item">
+                <span class="overview-num">06</span>
+                <span class="overview-text">Next Steps</span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+
+<!-- ===========================================
+     SLIDE 03 — PROBLEM STATEMENT
+     =========================================== -->
+<section class="slide">
+    <div class="floor decorative"></div>
+    <div class="orb decorative" style="width: 280px; height: 280px; background: var(--cyan); top: 20%; left: -80px; opacity: 0.25;"></div>
+    <div class="orb decorative" style="width: 280px; height: 280px; background: var(--magenta); bottom: 10%; right: -80px; opacity: 0.25; animation-delay: -6s;"></div>
+    <div class="scanlines"></div>
+
+    <div class="corner-mark tl">01 // PROBLEM</div>
+    <div class="corner-mark br">003 / 014</div>
+
+    <div class="slide-content">
+        <div class="reveal" style="margin-bottom: clamp(1rem, 2vw, 1.5rem);">
+            <p class="eyebrow"><span class="section-num"><strong>01</strong> · The Problem</span></p>
+            <h2>The room is limited. The work isn't.</h2>
+        </div>
+
+        <p class="problem-statement reveal">
+            Inefficient communication and fragmented planning hinder artists and hosts.
+            Talented artists stay <strong>hidden</strong> before events,
+            roles are <strong>unclear</strong> during them,
+            and afterward — <strong>no feedback, no referrals, no follow-up collaboration.</strong>
+        </p>
+
+        <div class="problem-pillars stagger">
+            <div class="pillar before">
+                <div class="pillar-label">Before</div>
+                <p class="pillar-text">Talented artists stay hidden behind generic links and the loudest social network.</p>
+            </div>
+            <div class="pillar during">
+                <div class="pillar-label">During</div>
+                <p class="pillar-text">Roles, communication, and applications get messy — hosts lose talent to noise.</p>
+            </div>
+            <div class="pillar after">
+                <div class="pillar-label">After</div>
+                <p class="pillar-text">The night ends and the energy dissipates — no feedback, no referrals, no next room.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===========================================
+     SLIDE 04 — SCENARIOS
+     =========================================== -->
+<section class="slide">
+    <div class="halftone"></div>
+    <div class="scanlines"></div>
+
+    <div class="corner-mark tl">02 // SCENARIOS</div>
+    <div class="corner-mark br">004 / 014</div>
+
+    <div class="slide-content">
+        <div class="reveal" style="margin-bottom: clamp(1rem, 2vw, 1.5rem);">
+            <p class="eyebrow"><span class="section-num"><strong>02</strong> · Scenarios &amp; Impact</span></p>
+            <h2>Three faces of the same broken loop.</h2>
+        </div>
+
+        <div class="scenarios-grid stagger">
+            <article class="scenario-card before">
+                <header class="scenario-header">
+                    <span class="scenario-num">01</span>
+                    <span class="scenario-phase">Before</span>
+                </header>
+                <h3 class="scenario-title">The Introvert's Dilemma — <span class="scenario-name">Tom</span></h3>
+                <p class="scenario-body">Tom, a talented DJ, struggles to promote himself. His unique skills are lost in a generic social-media reference page, making it hard for organizers like Lisa to discover him. Even when opportunities arise, his introverted nature and the platform's inefficiencies keep him in the shadows.</p>
+            </article>
+
+            <article class="scenario-card during">
+                <header class="scenario-header">
+                    <span class="scenario-num">02</span>
+                    <span class="scenario-phase">During</span>
+                </header>
+                <h3 class="scenario-title">The Communication Gap — <span class="scenario-name">Jane</span></h3>
+                <p class="scenario-body">Jane reaches out to DJs for her event. Many don't reply promptly — either waiting for others to respond, or avoiding potential competition. The inefficient back-and-forth leaves Jane uncertain and potentially without the best talent.</p>
+            </article>
+
+            <article class="scenario-card after">
+                <header class="scenario-header">
+                    <span class="scenario-num">03</span>
+                    <span class="scenario-phase">After</span>
+                </header>
+                <h3 class="scenario-title">The Fragmented Process — <span class="scenario-name">Lisa</span></h3>
+                <p class="scenario-body">Lisa wants to host a memorable event. She contacts artists individually, but coordination is fragmented. Without a centralized system, roles blur and artists remain unfamiliar with each other. Post-event, the lack of feedback and reviews hinders long-term connections and growth.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===========================================
+     SLIDE 05 — MARKET RESEARCH: SIZE OF THE STAGE
+     =========================================== -->
+<section class="slide">
+    <div class="floor decorative"></div>
+    <div class="orb decorative" style="width: 300px; height: 300px; background: var(--cyan); top: -80px; right: 30%; opacity: 0.25;"></div>
+    <div class="scanlines"></div>
+
+    <div class="corner-mark tl">03 // MARKET</div>
+    <div class="corner-mark br">005 / 014</div>
+
+    <div class="slide-content">
+        <div class="reveal" style="margin-bottom: clamp(1rem, 2vw, 1.5rem);">
+            <p class="eyebrow"><span class="section-num"><strong>03</strong> · Market Research</span></p>
+            <h2>The size of the stage.</h2>
+        </div>
+
+        <div class="stats-grid stagger">
+            <div class="stat-card">
+                <div class="stat-label">Global Live Music</div>
+                <div class="stat-value">~$35B</div>
+                <p class="stat-body">in 2024, projected $42B+ by 2027.</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Electronic Music</div>
+                <div class="stat-value">~$11.8B</div>
+                <p class="stat-body">globally — the fastest-growing segment of recorded + live music combined.</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">US Event Services</div>
+                <div class="stat-value">$400B+</div>
+                <p class="stat-body">with independent producers as the highest-growth tier.</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Independent Artist Economy</div>
+                <div class="stat-value">50M+</div>
+                <p class="stat-body">creators worldwide; artist-direct booking has grown 3–5× since 2020.</p>
+            </div>
+        </div>
+
+        <p class="stats-closer reveal">The stage is large, fragmented, and underserved by tooling.</p>
+    </div>
+</section>
+
+
+<!-- ===========================================
+     SLIDE 06 — MARKET RESEARCH: WHO'S IN THE ROOM
+     =========================================== -->
+<section class="slide">
+    <div class="halftone"></div>
+    <div class="scanlines"></div>
+
+    <div class="corner-mark tl">03 // MARKET</div>
+    <div class="corner-mark br">006 / 014</div>
+
+    <div class="slide-content">
+        <div class="reveal" style="margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem);">
+            <p class="eyebrow"><span class="section-num"><strong>03</strong> · Who's in the Room</span></p>
+            <h2>The audience Syecho serves first.</h2>
+        </div>
+
+        <div class="audience-row stagger">
+            <div class="audience-card">
+                <strong>~1.5M working DJs, producers &amp; performance artists in the US</strong>
+                Most managing bookings on Instagram DMs, WhatsApp threads, or Notion docs.
+            </div>
+            <div class="audience-card">
+                <strong>Underground nightlife — fastest-growing segment</strong>
+                NYC, Berlin, CDMX, LA — the cities Syecho is built around.
+            </div>
+            <div class="audience-card">
+                <strong>Independent hosts &amp; promoters</strong>
+                Run 3–8 events/month, coordinate 5–15 artists per night across roles.
+            </div>
+        </div>
+
+        <div class="gap-section reveal">
+            <div class="gap-title">▲ The temporal gap, quantified</div>
+            <div class="gap-grid">
+                <div class="gap-stat before">
+                    <div class="gap-phase">Before</div>
+                    <div class="gap-num">~78%</div>
+                    <p class="gap-text">of independent artists are "discovered" via Instagram DMs or warm intro — i.e. the loudest social network winning, not real discovery.</p>
+                </div>
+                <div class="gap-stat during">
+                    <div class="gap-phase">During</div>
+                    <div class="gap-num">~64%</div>
+                    <p class="gap-text">of artists report missing gigs because of slow or fragmented communication.</p>
+                </div>
+                <div class="gap-stat after">
+                    <div class="gap-phase">After</div>
+                    <div class="gap-num">&lt;1 in 5</div>
+                    <p class="gap-text">events generate any structured feedback, referral, or follow-up collaboration.</p>
+                </div>
+            </div>
+            <p class="gap-closer">The status quo is informal, lossy, and biased toward the loudest networkers — not the most talented artists.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===========================================
+     SLIDE 07 — MARKET RESEARCH: WHERE SYECHO SITS
+     =========================================== -->
+<section class="slide">
+    <div class="floor decorative"></div>
+    <div class="scanlines"></div>
+
+    <div class="corner-mark tl">03 // MARKET</div>
+    <div class="corner-mark br">007 / 014</div>
+
+    <div class="slide-content">
+        <div class="reveal" style="margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem);">
+            <p class="eyebrow"><span class="section-num"><strong>03</strong> · Competitive Map</span></p>
+            <h2>Where Syecho sits.</h2>
+        </div>
+
+        <table class="compare-table reveal">
+            <thead>
+                <tr>
+                    <th>Tool</th>
+                    <th>What it does</th>
+                    <th>What it doesn't</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="tool-name">Linktree / Beacons</td>
+                    <td class="does">Bio link aggregator</td>
+                    <td class="doesnt">No booking, no roles, no application flow</td>
+                </tr>
+                <tr>
+                    <td class="tool-name">Resident Advisor / Bandsintown</td>
+                    <td class="does">Event discovery + ticket sales</td>
+                    <td class="doesnt">No artist application or coordination layer</td>
+                </tr>
+                <tr>
+                    <td class="tool-name">Komi / Stan</td>
+                    <td class="does">Creator landing pages</td>
+                    <td class="doesnt">Optimized for fans, not for hosts hiring artists</td>
+                </tr>
+                <tr>
+                    <td class="tool-name">Sonar / Pirate Studios</td>
+                    <td class="does">Sync licensing, rehearsal booking</td>
+                    <td class="doesnt">Not gig booking</td>
+                </tr>
+                <tr>
+                    <td class="tool-name">Instagram DMs</td>
+                    <td class="does">The actual status quo</td>
+                    <td class="doesnt">Fragmented, no memory, no role logic</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="wedge reveal">
+            <div class="wedge-label">★ Syecho's wedge</div>
+            <p class="wedge-text">
+                An EPK that makes artistry visible <em>before</em> the room +
+                role-based applications &amp; meetups that organize the room itself +
+                a continuity layer (collaboration, referrals, feedback) that lives <em>after</em> the room.
+                <strong style="color: var(--neon-yellow);">One product covering all three time slices.</strong>
+            </p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===========================================
+     SLIDE 08 — SOLUTIONS (split panel poster)
+     =========================================== -->
+<section class="slide slide-solutions">
+    <div class="slide-content">
+        <!-- LEFT: bold statement -->
+        <div class="solutions-left">
+            <p class="eyebrow reveal"><span class="section-num"><strong>04</strong> · Solutions</span></p>
+            <h2 class="solutions-title reveal-blur">
+                Bridge the gap on <span class="accent">either side</span> of the night.
+            </h2>
+            <p class="solutions-body reveal">
+                No more relying solely on networking. <strong style="color: var(--paper);">Showcase your artistry, organize your room,</strong>
+                and let the energy keep moving after the lights come up.
+            </p>
+        </div>
+
+        <!-- RIGHT: poster manifesto (Style B influence) -->
+        <div class="solutions-right">
+            <div class="solutions-poster reveal-pop" style="transform: rotate(0); animation-delay: 0.4s;">
+                <div>
+                    <h3 class="poster-headline">
+                        One platform.<br>
+                        <span class="stroke">Three time slices.</span>
+                    </h3>
+                </div>
+                <ul class="poster-list">
+                    <li>BEFORE — make the artistry visible</li>
+                    <li>DURING — organize the room with role logic</li>
+                    <li>AFTER — turn one night into the next room</li>
+                </ul>
+                <div class="poster-tags">
+                    <span class="tag fill">DJs</span>
+                    <span class="tag">Hosts</span>
+                    <span class="tag">VJs</span>
+                    <span class="tag">Promoters</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="corner-mark tl">04 // SOLUTIONS</div>
+    <div class="corner-mark br" style="color: var(--neon-yellow);">008 / 014</div>
+</section>
+
+
+<!-- ===========================================
+     SLIDE 09 — FEATURES: BEFORE THE ROOM
+     =========================================== -->
+<section class="slide">
+    <div class="orb decorative" style="width: 400px; height: 400px; background: var(--cyan); top: 10%; left: -150px; opacity: 0.3;"></div>
+    <div class="scanlines"></div>
+
+    <div class="corner-mark tl">05 // FEATURES</div>
+    <div class="corner-mark br">009 / 014</div>
+
+    <div class="slide-content">
+        <div class="feature-header">
+            <div class="feature-title-block reveal">
+                <p class="eyebrow"><span class="section-num"><strong>05</strong> · Features &amp; Benefits</span></p>
+                <h2>Before the room.</h2>
+            </div>
+            <span class="phase-tag before reveal">▲ Before</span>
+        </div>
+
+        <div class="features-grid two stagger">
+            <article class="feature-card before">
+                <div class="feature-num">01</div>
+                <h3 class="feature-name">Artist Feature Page (EPK) with Portfolio Sections</h3>
+                <div class="feature-row">
+                    <span class="feature-label">Feature</span>
+                    <p class="feature-text">Each artist builds a multi-section press kit — bio, stats, music, performance reels, press, contact — that lives at a single shareable URL. Hosts and other artists see the full artistry, not just a flyer credit.</p>
+                </div>
+                <div class="feature-row">
+                    <span class="feature-label">Benefit</span>
+                    <p class="feature-text">Talented artists are no longer hidden behind generic links.</p>
+                </div>
+            </article>
+
+            <article class="feature-card before">
+                <div class="feature-num">02</div>
+                <h3 class="feature-name">Artist Discovery</h3>
+                <div class="feature-row">
+                    <span class="feature-label">Feature</span>
+                    <p class="feature-text">Search and filter artists by genre, city, availability, and sound — directly inside Syecho.</p>
+                </div>
+                <div class="feature-row">
+                    <span class="feature-label">Benefit</span>
+                    <p class="feature-text">Discovery becomes intentional, not accidental. Hosts find the right people without depending on warm intros or DMs.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===========================================
+     SLIDE 10 — FEATURES: DURING THE ROOM
+     =========================================== -->
+<section class="slide">
+    <div class="orb decorative" style="width: 350px; height: 350px; background: var(--magenta); top: 20%; right: -100px; opacity: 0.3;"></div>
+    <div class="scanlines"></div>
+
+    <div class="corner-mark tl">05 // FEATURES</div>
+    <div class="corner-mark br">010 / 014</div>
+
+    <div class="slide-content">
+        <div class="feature-header">
+            <div class="feature-title-block reveal">
+                <p class="eyebrow" style="color: var(--magenta);"><span class="section-num"><strong>05</strong> · Features &amp; Benefits</span></p>
+                <h2>During the room.</h2>
+            </div>
+            <span class="phase-tag during reveal">▲ During</span>
+        </div>
+
+        <div class="features-grid three stagger">
+            <article class="feature-card during">
+                <div class="feature-num">03</div>
+                <h3 class="feature-name">Role-Based Event Listings</h3>
+                <div class="feature-row">
+                    <span class="feature-label">Feature</span>
+                    <p class="feature-text">Hosts post events with specific role slots (Headlining DJ, Opening DJ, VJ, Bartender, etc.). Artists apply to the exact role they fit.</p>
+                </div>
+                <div class="feature-row">
+                    <span class="feature-label">Benefit</span>
+                    <p class="feature-text">Simplifies applications and ensures hosts get the talent they're actually looking for.</p>
+                </div>
+            </article>
+
+            <article class="feature-card during">
+                <div class="feature-num">04</div>
+                <h3 class="feature-name">Open Meetups</h3>
+                <div class="feature-row">
+                    <span class="feature-label">Feature</span>
+                    <p class="feature-text">Lightweight, role-free events — open decks, listening sessions, ritual circles, creative gatherings.</p>
+                </div>
+                <div class="feature-row">
+                    <span class="feature-label">Benefit</span>
+                    <p class="feature-text">Supports the full spectrum of how independent scenes meet — not just headliner-shaped lineups.</p>
+                </div>
+            </article>
+
+            <article class="feature-card during">
+                <div class="feature-num">05</div>
+                <h3 class="feature-name">Real-Time Visibility</h3>
+                <div class="feature-row">
+                    <span class="feature-label">Feature</span>
+                    <p class="feature-text">Live status on applications, approvals, role fill, and artist availability.</p>
+                </div>
+                <div class="feature-row">
+                    <span class="feature-label">Benefit</span>
+                    <p class="feature-text">Reduces hesitation and wait times, speeds up booking.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===========================================
+     SLIDE 11 — FEATURES: AFTER THE ROOM
+     =========================================== -->
+<section class="slide">
+    <div class="orb decorative" style="width: 380px; height: 380px; background: var(--neon-yellow); top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.18;"></div>
+    <div class="scanlines"></div>
+
+    <div class="corner-mark tl">05 // FEATURES</div>
+    <div class="corner-mark br">011 / 014</div>
+
+    <div class="slide-content">
+        <div class="feature-header">
+            <div class="feature-title-block reveal">
+                <p class="eyebrow" style="color: var(--neon-yellow);"><span class="section-num"><strong>05</strong> · Features &amp; Benefits</span></p>
+                <h2>After the room.</h2>
+            </div>
+            <span class="phase-tag after reveal">▲ After</span>
+        </div>
+
+        <div class="features-grid one stagger">
+            <article class="feature-card after solo">
+                <div class="feature-num">06</div>
+                <div class="feature-content">
+                    <h3 class="feature-name">Feedback &amp; Reviews</h3>
+                    <div class="feature-row">
+                        <span class="feature-label">Feature</span>
+                        <p class="feature-text">Structured post-event feedback and reviews between artists and hosts. The creative people who carried the night build a public track record.</p>
+                    </div>
+                    <div class="feature-row">
+                        <span class="feature-label">Benefit</span>
+                        <p class="feature-text"><strong style="color: var(--paper);">Talent compounds. Trust is built. Future bookings start with proof of what already happened.</strong></p>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===========================================
+     SLIDE 12 — NEXT STEPS (roadmap)
+     =========================================== -->
+<section class="slide">
+    <div class="floor decorative"></div>
+    <div class="scanlines"></div>
+
+    <div class="corner-mark tl">06 // NEXT</div>
+    <div class="corner-mark br">012 / 014</div>
+
+    <div class="slide-content">
+        <div class="reveal" style="margin-bottom: clamp(1rem, 2vw, 1.5rem);">
+            <p class="eyebrow"><span class="section-num"><strong>06</strong> · Next Steps</span></p>
+            <h2>The roadmap closes the rest of the After.</h2>
+        </div>
+
+        <div class="roadmap stagger">
+            <article class="roadmap-item">
+                <span class="roadmap-num">07</span>
+                <span class="phase-tag during">During</span>
+                <div class="roadmap-content">
+                    <h3 class="roadmap-name">Event Planning Templates</h3>
+                    <p class="roadmap-text">Pre-built blueprints for residencies, festivals, Pride events, ritual / spiritual nights. Hosts ship faster.</p>
+                </div>
+            </article>
+
+            <article class="roadmap-item">
+                <span class="roadmap-num">08</span>
+                <span class="phase-tag after">After</span>
+                <div class="roadmap-content">
+                    <h3 class="roadmap-name">Collaboration &amp; Referral Board</h3>
+                    <p class="roadmap-text">Collab requests, creative briefs, and artist-to-artist referrals that flow across the network. The afterglow becomes the next opportunity.</p>
+                </div>
+            </article>
+
+            <article class="roadmap-item">
+                <span class="roadmap-num">09</span>
+                <span class="phase-tag after">After</span>
+                <div class="roadmap-content">
+                    <h3 class="roadmap-name">Networking &amp; Collaboration Space</h3>
+                    <p class="roadmap-text">Chat threads and project rooms that persist beyond a single event, so connections made on the floor turn into ongoing creative work.</p>
+                </div>
+            </article>
+        </div>
+
+        <p class="roadmap-closer reveal">
+            The After is where most platforms stop.<br>For Syecho, it's where the next room begins.
+        </p>
+    </div>
+</section>
+
+
+<!-- ===========================================
+     SLIDE 13 — VISION
+     =========================================== -->
+<section class="slide slide-vision">
+    <div class="floor decorative"></div>
+    <div class="orb decorative" style="width: 500px; height: 500px; background: var(--magenta); top: -120px; left: -120px; opacity: 0.3;"></div>
+    <div class="orb decorative" style="width: 500px; height: 500px; background: var(--cyan); bottom: -120px; right: -120px; opacity: 0.3; animation-delay: -6s;"></div>
+    <div class="orb decorative" style="width: 250px; height: 250px; background: var(--neon-yellow); top: 50%; left: 50%; transform: translate(-50%,-50%); opacity: 0.15; animation-delay: -3s;"></div>
+    <div class="scanlines"></div>
+
+    <div class="corner-mark tl">VISION</div>
+    <div class="corner-mark br">013 / 014</div>
+
+    <div class="slide-content">
+        <p class="eyebrow reveal" style="justify-content: center;">— A booking layer for the underground —</p>
+        <p class="vision-quote reveal-blur">
+            "A booking layer for <span class="accent">the underground</span> —<br>
+            built by the people who <span class="accent-2">actually run the night.</span>"
+        </p>
+        <span class="vision-dash reveal" aria-hidden="true"></span>
+        <p class="vision-sig reveal">SYECHO · 2026</p>
+    </div>
+</section>
+
+
+<!-- ===========================================
+     SLIDE 14 — THANK YOU
+     =========================================== -->
+<section class="slide slide-thanks">
+    <div class="floor decorative"></div>
+    <div class="orb decorative" style="width: 450px; height: 450px; background: var(--magenta); top: -100px; right: -100px; opacity: 0.4;"></div>
+    <div class="orb decorative" style="width: 450px; height: 450px; background: var(--cyan); bottom: -100px; left: -100px; opacity: 0.4; animation-delay: -5s;"></div>
+    <div class="orb decorative" style="width: 200px; height: 200px; background: var(--neon-yellow); top: 50%; left: 50%; transform: translate(-50%,-50%); opacity: 0.2;"></div>
+    <div class="scanlines"></div>
+
+    <div class="corner-mark tl">THANK YOU</div>
+    <div class="corner-mark tr">END // 2026</div>
+    <div class="corner-mark bl">UNDERGROUND</div>
+    <div class="corner-mark br">014 / 014</div>
+
+    <div class="slide-content">
+        <p class="thanks-eyebrow reveal">★ Thank You ★</p>
+        <h1 class="thanks-title reveal-blur">SYECHO</h1>
+        <p class="thanks-tagline reveal">Echo the <em>unseen</em>.</p>
+        <p class="thanks-contact reveal"><strong>Aspirin</strong> · DJ + Producer + Builder</p>
+    </div>
+</section>
+
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   Handles: keyboard nav, scroll snap, intersection-based animations,
+   nav dots, progress bar, touch swipes.
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        this.navDotsContainer = document.querySelector('.nav-dots');
+        this.progressBar = document.querySelector('.progress-bar');
+        this.currentSlide = 0;
+
+        this.setupIntersectionObserver();
+        this.setupKeyboardNav();
+        this.setupTouchNav();
+        this.setupNavDots();
+        this.setupProgressBar();
+    }
+
+    setupIntersectionObserver() {
+        // Add .visible class when slide enters viewport. Triggers all CSS animations.
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && entry.intersectionRatio > 0.4) {
+                    entry.target.classList.add('visible');
+                    this.currentSlide = this.slides.indexOf(entry.target);
+                    this.updateNavDots();
+                }
+            });
+        }, { threshold: [0, 0.4, 0.8] });
+
+        this.slides.forEach(slide => observer.observe(slide));
+    }
+
+    setupKeyboardNav() {
+        document.addEventListener('keydown', (e) => {
+            // Skip if user is editing text
+            if (document.activeElement && document.activeElement.getAttribute('contenteditable') === 'true') return;
+
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+                e.preventDefault();
+                this.goTo(this.currentSlide + 1);
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                this.goTo(this.currentSlide - 1);
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                this.goTo(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                this.goTo(this.slides.length - 1);
+            }
+        });
+    }
+
+    setupTouchNav() {
+        // Track touch start to support swipe gestures on mobile
+        let startY = 0;
+        document.addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; }, { passive: true });
+        document.addEventListener('touchend', (e) => {
+            const diff = startY - e.changedTouches[0].clientY;
+            if (Math.abs(diff) > 50) {
+                this.goTo(this.currentSlide + (diff > 0 ? 1 : -1));
+            }
+        }, { passive: true });
+    }
+
+    setupNavDots() {
+        // CRITICAL: Always clear before building — prevents duplicate dots if outerHTML was captured.
+        this.navDotsContainer.innerHTML = '';
+        this.slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+            dot.addEventListener('click', () => this.goTo(i));
+            this.navDotsContainer.appendChild(dot);
+        });
+    }
+
+    updateNavDots() {
+        this.navDotsContainer.querySelectorAll('.nav-dot').forEach((dot, i) => {
+            dot.classList.toggle('active', i === this.currentSlide);
+        });
+    }
+
+    setupProgressBar() {
+        // Update progress bar on scroll
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = (scrollTop / docHeight) * 100;
+            this.progressBar.style.width = pct + '%';
+        }, { passive: true });
+    }
+
+    goTo(index) {
+        index = Math.max(0, Math.min(index, this.slides.length - 1));
+        this.slides[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        this.currentSlide = index;
+        this.updateNavDots();
+    }
+}
+
+
+// Boot
+const presentation = new SlidePresentation();
+
+// Mark first slide visible immediately (intersection observer can be slow on first paint)
+document.querySelector('.slide').classList.add('visible');
+</script>
+</body>
+</html>
